@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Angelpacu · Mis apps">
   <meta property="og:description" content="Programador. Si algo me molesta dos veces, le hago una app.">
-  <meta property="og:image" content="https://angelpacu2708.github.io/avatar.png">
+  <meta property="og:image" content="https://angelpacu2708.github.io/avatar-dibujo.png">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="avatar.png">
+  <link rel="apple-touch-icon" href="avatar-dibujo.png">
   <style>
     :root {
       color-scheme: light;
@@ -54,25 +54,43 @@
 
     /* ---------- Perfil ---------- */
     .profile { padding: 0 4px; }
-    /* La cabeza sobresale del círculo: el recorte solo redondea la parte de abajo */
+    /* Avatar: moneda con dos caras (dibujo y foto); al tocarla gira */
     .avatar {
       position: relative;
-      width: 148px; height: 176px;
-      border-radius: 0 0 74px 74px;
-      overflow: hidden;
-      margin-bottom: 18px;
+      width: 148px; height: 148px;
+      margin: 0 0 18px; padding: 0;
+      border: 0; background: none; border-radius: 50%;
+      cursor: pointer;
+      perspective: 700px;
+      -webkit-tap-highlight-color: transparent;
     }
-    .avatar::before {
-      content: "";
-      position: absolute; left: 0; bottom: 0;
-      width: 148px; height: 148px; border-radius: 50%;
+    .avatar:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+    .coin {
+      position: absolute; inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    .avatar.is-flipped .coin { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
       background: var(--halo);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
-    .avatar img {
-      position: absolute; left: 50%; bottom: -6px;
-      width: 178px; height: 178px; transform: translateX(-50%);
-      display: block;
+    .face.back { transform: rotateY(180deg); }
+    .avatar:active .coin { scale: 0.97; }
+    .swap {
+      position: absolute; right: 2px; bottom: 6px;
+      width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--brand); color: var(--plane);
+      box-shadow: 0 0 0 3px var(--plane);
     }
+    .swap svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { .coin { transition: none; } }
     h1 {
       margin: 0;
       font-size: clamp(36px, 10vw, 48px);
@@ -124,7 +142,15 @@
 <body>
   <main>
     <header class="profile">
-      <div class="avatar"><img src="avatar.png" alt="Ilustración de Angelpacu con camiseta blanca y cadena plateada"></div>
+      <button class="avatar" id="avatar" type="button" aria-label="Ver mi foto real">
+        <span class="coin">
+          <img class="face" src="avatar-dibujo.png" alt="" width="320" height="320">
+          <img class="face back" src="avatar-foto.jpg" alt="" width="320" height="320">
+        </span>
+        <span class="swap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>
+        </span>
+      </button>
       <h1>Angelpacu</h1>
       <p class="role">Programador. Resuelvo mis problemas creando otros más interesantes.</p>
       <p class="bio">Si algo me molesta dos veces, le hago una app. Si me molesta tres, le pongo icono. Aquí están las que han sobrevivido a las pruebas en producción, que en mi caso es mi propio iPhone.</p>
@@ -171,6 +197,13 @@
   </main>
 
   <script>
+    // Al tocar el avatar, gira entre el dibujo y la foto real
+    const avatar = document.getElementById('avatar');
+    avatar.addEventListener('click', () => {
+      const flipped = avatar.classList.toggle('is-flipped');
+      avatar.setAttribute('aria-label', flipped ? 'Ver mi versión dibujo' : 'Ver mi foto real');
+    });
+
     // Cuenta las apps de la lista
     const n = document.querySelectorAll('[data-app]').length;
     document.getElementById('count').textContent = `${n} ${n === 1 ? 'app' : 'apps'}`;
