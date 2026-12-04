@@ -1,38 +1,16 @@
-# Mis gastos
+# Mis apps
 
-App web instalable (PWA) para controlar los gastos del mes, basada en `Finanzas_personales.xlsx`.
-Está en la carpeta `docs/` y no necesita compilación: son archivos HTML, CSS y JS.
+Portada con enlaces a mis aplicaciones: https://angelpacu2708.github.io/
 
-## Probarla en el ordenador
+Se publica con GitHub Pages desde la carpeta `docs/` (Settings → Pages → rama `main`, carpeta `/docs`).
 
-```powershell
-python -m http.server 8000 --directory docs
-```
+## Añadir una app
 
-Abre http://localhost:8000. Tiene que servirse por un servidor: con doble clic sobre `index.html` no funciona.
+1. Publica la app en su propio repositorio, con Pages desde `/docs`.
+   Quedará en `https://angelpacu2708.github.io/NombreDelRepositorio/`.
+2. En `docs/index.html`, copia el bloque `<li>…</li>` de una app y cambia la dirección, el icono, el nombre y la descripción.
+3. Haz commit y `git push`.
 
-## Instalarla en el iPhone
+## Apps
 
-La app se publica con GitHub Pages desde la carpeta `docs/` de este repositorio:
-
-- Repositorio: https://github.com/Angelpacu2708/Angelpacu2708.github.io
-- Configuración: Settings → Pages → "Deploy from a branch" → rama `main`, carpeta `/docs`.
-- Dirección: https://angelpacu2708.github.io/
-
-En el iPhone ábrela con **Safari** → botón Compartir → **Añadir a pantalla de inicio**.
-Desde entonces se abre como una app, a pantalla completa y sin conexión.
-
-> La app publicada no lleva datos tuyos: `docs/js/defaults.js` está a 0. Tus cifras del Excel están en
-> `mis-datos-excel.json`, que `.gitignore` excluye junto con el Excel. Pásalo al iPhone y cárgalo en
-> Ajustes → Importar copia de seguridad.
-
-## Dónde se guardan los datos
-
-En el propio iPhone (almacenamiento de la app). No hay servidor ni cuenta.
-Usa **Ajustes → Exportar copia de seguridad** de vez en cuando y guarda el archivo en Archivos o iCloud.
-Para pasar los datos a otro dispositivo, usa **Importar copia de seguridad**.
-
-## Actualizar la app
-
-Cambia los archivos de `docs/`, sube el número de `CACHE` en `docs/sw.js` (`mis-gastos-v2`, …) y haz commit y `git push`.
-La app instalada recoge la nueva versión la próxima vez que la abras con conexión.
+- [Mis gastos](https://angelpacu2708.github.io/FinanceApp/): repositorio [FinanceApp](https://github.com/Angelpacu2708/FinanceApp)
