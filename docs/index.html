@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mis apps</title>
-  <meta name="description" content="Aplicaciones de Angelpacu2708">
+  <title>Angelpacu · Mis apps</title>
+  <meta name="description" content="Programador. Si algo me molesta dos veces, le hago una app.">
   <meta name="theme-color" content="#E9EEEC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Angelpacu · Mis apps">
+  <meta property="og:description" content="Programador. Si algo me molesta dos veces, le hago una app.">
+  <meta property="og:image" content="https://angelpacu2708.github.io/avatar.png">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="avatar.png">
   <style>
     :root {
       color-scheme: light;
@@ -18,6 +22,7 @@
       --ink-3: #8A9792;
       --line: rgba(20, 33, 29, 0.10);
       --brand: #1E5B4B;
+      --halo: #CFE0D9;
       --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
@@ -30,6 +35,7 @@
         --ink-3: #6C7C76;
         --line: rgba(255, 255, 255, 0.09);
         --brand: #5FB39A;
+        --halo: #1F3A32;
       }
     }
     * { box-sizing: border-box; }
@@ -37,22 +43,53 @@
       margin: 0;
       background: var(--plane);
       color: var(--ink);
-      font: 400 17px/1.45 var(--font);
+      font: 400 17px/1.5 var(--font);
       -webkit-font-smoothing: antialiased;
     }
     main {
       max-width: 560px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px 48px;
+      padding: calc(env(safe-area-inset-top, 0px) + 40px) 16px 48px;
+    }
+
+    /* ---------- Perfil ---------- */
+    .profile { padding: 0 4px; }
+    /* La cabeza sobresale del círculo: el recorte solo redondea la parte de abajo */
+    .avatar {
+      position: relative;
+      width: 148px; height: 176px;
+      border-radius: 0 0 74px 74px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .avatar::before {
+      content: "";
+      position: absolute; left: 0; bottom: 0;
+      width: 148px; height: 148px; border-radius: 50%;
+      background: var(--halo);
+    }
+    .avatar img {
+      position: absolute; left: 50%; bottom: -6px;
+      width: 178px; height: 178px; transform: translateX(-50%);
+      display: block;
     }
     h1 {
-      margin: 0 4px;
-      font-size: clamp(40px, 12vw, 56px);
+      margin: 0;
+      font-size: clamp(36px, 10vw, 48px);
       font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.02;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
     }
-    .intro { margin: 10px 4px 32px; color: var(--ink-2); max-width: 36ch; }
+    .role { margin: 4px 0 0; font-weight: 600; color: var(--brand); }
+    .bio { margin: 14px 0 0; max-width: 38ch; }
+    .facts { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; color: var(--ink-2); font-size: 15px; }
+    .facts li { display: flex; gap: 10px; }
+    .facts span[aria-hidden] { width: 20px; text-align: center; flex: none; }
+
+    /* ---------- Apps ---------- */
+    .apps-head { display: flex; align-items: baseline; justify-content: space-between; margin: 40px 4px 8px; }
+    h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .count { font-size: 14px; color: var(--ink-2); }
 
     .apps { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 14px; overflow: hidden; }
     .apps li + li { border-top: 1px solid var(--line); }
@@ -72,37 +109,72 @@
     .app-desc { font-size: 15px; color: var(--ink-2); display: block; }
     .chev { width: 20px; height: 20px; color: var(--ink-3); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+    .soon { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 14px; padding: 14px 16px; color: var(--ink-2); }
+    .soon-slot {
+      width: 56px; height: 56px; border-radius: 13px;
+      border: 2px dashed var(--ink-3);
+      display: grid; place-items: center; font-size: 24px; color: var(--ink-3);
+    }
+    .soon strong { color: var(--ink); font-weight: 650; display: block; }
+    .soon span { font-size: 15px; }
+
     .hint { margin: 16px 4px 0; font-size: 14px; color: var(--ink-2); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Mis apps</h1>
-    <p class="intro">Pequeñas aplicaciones para el día a día. En el iPhone, ábrelas con Safari y añádelas a la pantalla de inicio.</p>
+    <header class="profile">
+      <div class="avatar"><img src="avatar.png" alt="Ilustración de Angelpacu con camiseta blanca y cadena plateada"></div>
+      <h1>Angelpacu</h1>
+      <p class="role">Programador. Resuelvo mis problemas creando otros más interesantes.</p>
+      <p class="bio">Si algo me molesta dos veces, le hago una app. Si me molesta tres, le pongo icono. Aquí están las que han sobrevivido a las pruebas en producción, que en mi caso es mi propio iPhone.</p>
+      <ul class="facts">
+        <li><span aria-hidden="true">☕</span>Funciono con café y con mensajes de commit poco profesionales.</li>
+        <li><span aria-hidden="true">🐛</span>Cero bugs conocidos. Los desconocidos no cuentan.</li>
+        <li><span aria-hidden="true">📈</span>Mi app de gastos sabe cuánto me gasto en cenas. Yo prefiero no saberlo.</li>
+      </ul>
+    </header>
 
-    <ul class="apps">
-      <!--
-        Para añadir una app, copia este bloque <li>…</li> y cambia:
-        - href: la dirección de la app (respeta las mayúsculas del repositorio)
-        - src:  su icono
-        - el nombre y la descripción
-      -->
-      <li>
-        <a class="app" href="/FinanceApp/">
-          <img src="/FinanceApp/icons/icon.svg" alt="">
-          <span>
-            <span class="app-name">Mis gastos</span>
-            <span class="app-desc">Gastos del mes por sobres, ahorro y presupuesto.</span>
-          </span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </a>
-      </li>
-    </ul>
+    <section aria-labelledby="apps-title">
+      <div class="apps-head">
+        <h2 id="apps-title">Mis apps</h2>
+        <span class="count" id="count"></span>
+      </div>
 
-    <p class="hint">Cada app guarda sus datos solo en tu dispositivo.</p>
+      <ul class="apps">
+        <!--
+          Para añadir una app, copia este bloque <li>…</li> encima del de "Próximamente" y cambia:
+          - href: la dirección de la app (respeta las mayúsculas del repositorio)
+          - src:  su icono
+          - el nombre y la descripción
+          Deja el atributo data-app: con él se cuentan las apps del título.
+        -->
+        <li data-app>
+          <a class="app" href="/FinanceApp/">
+            <img src="/FinanceApp/icons/icon.svg" alt="">
+            <span>
+              <span class="app-name">Mis gastos</span>
+              <span class="app-desc">Gastos del mes por sobres, ahorro y presupuesto.</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </li>
+
+        <li class="soon">
+          <span class="soon-slot" aria-hidden="true">+</span>
+          <span><strong>Próximamente</strong><span>La siguiente está en camino. Probablemente para algo que nadie ha pedido.</span></span>
+        </li>
+      </ul>
+
+      <p class="hint">En el iPhone, abre cada app con Safari y añádela a la pantalla de inicio. Sus datos se quedan en tu dispositivo.</p>
+    </section>
   </main>
 
   <script>
+    // Cuenta las apps de la lista
+    const n = document.querySelectorAll('[data-app]').length;
+    document.getElementById('count').textContent = `${n} ${n === 1 ? 'app' : 'apps'}`;
+
     // Retira el service worker que dejó en esta dirección una versión antigua.
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((regs) => {
